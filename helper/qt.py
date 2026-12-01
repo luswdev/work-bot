@@ -1,8 +1,11 @@
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QApplication, QLabel, QVBoxLayout, QWidget
-from PySide6.QtCore import QTimer, Qt
+from PySide6.QtCore import QTimer, Qt, Signal
 
 class countdown_app(QWidget):
+    ticked = Signal(str)               # class attribute, not inside __init__
+    finished = Signal()
+
     def __init__(self, countdown_seconds, configs):
         self.time_remaining = countdown_seconds
 
@@ -46,11 +49,14 @@ class countdown_app(QWidget):
 
         hours, remainder = divmod(self.time_remaining, 3600)
         minutes, seconds = divmod(remainder, 60)
-        self.label.setText(f'{hours:02}:{minutes:02}:{seconds:02}')
-        self.shadow_label.setText(f'{hours:02}:{minutes:02}:{seconds:02}')
+        text = f'{hours:02}:{minutes:02}:{seconds:02}'
+        self.label.setText(text)
+        self.shadow_label.setText(text)
+        self.ticked.emit(text)
 
         if self.time_remaining <= 0:
             self.timer.stop()
             self.label.setText('WORK OUT!!!')
             self.shadow_label.setText('WORK OUT!!!')
-            QTimer.singleShot(5000, self.close)
+            self.ticked.emit('WORK OUT!!!')
+            QTimer.singleShot(5000, self.finished.emit)   # was: self.close

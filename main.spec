@@ -5,7 +5,7 @@ a = Analysis(
     ['main.py'],
     pathex=['helper'],
     binaries=[],
-    datas=[('suitcase.png', '.'), ('config.yml', '.')],
+    datas=[('suitcase.png', '.'), ('config.yml', '.'), ('credentials.json', '.'), ('token.json', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 from PySide6.QtWidgets import QApplication
 from PySide6.QtGui import QIcon
 
-from helper import logger, config, outlook, bot, qt
+from helper import logger, config, outlook, gmail, bot, qt
 
 class main:
     def __init__(self):
@@ -18,7 +18,9 @@ class main:
         self.tgbot = bot.bot(self.configs.get('telegram', 'token'))
         self.admin = self.configs.get('telegram', 'admin')
         self.outlook = outlook.outlook(self.configs.get('outlook', 'keyword'))
+        self.gmail = gmail.gmail(self.configs.get('gmail', 'keyword'), f'{self.base_path}/cerdentials.json', f'{self.base_path}/token.json')
         self.scheduler_loop = True
+        self.target = self.configs.get('target', 'mail')
 
     async def start(self):
         await self.tgbot.start()
@@ -47,7 +49,11 @@ class main:
         logging.info('start searching...')
 
         today_date = datetime.now().strftime('%Y/%m/%d')
-        tgt_time = self.outlook.search(today_date)
+        if self.target == "gmail":
+            tgt_time = self.gmail.search(today_date)
+        elif self.target == "outlook":
+            tgt_time = self.outlook.search(today_date)
+
         if tgt_time:
             logging.info(f"{today_date} {tgt_time}")
             await self.tgbot.send(self.admin, f"{today_date} {tgt_time}")

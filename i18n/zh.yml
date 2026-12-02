@@ -1,0 +1,7 @@
+title: 打卡紀錄
+wait: "等待新打卡紀錄中...\n(下次將於 {time} 刷新)"
+not_found: 本日沒有刷卡紀錄
+remaining: "再 {countdown} 後下班\n(今日於 {time} 打卡)"
+done: 下班囉!!
+quit: 關閉
+notify: 下班囉!!

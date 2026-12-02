@@ -1,0 +1,7 @@
+title: Clock In
+wait: "Waiting for new clock in time...\n(next fetch in {time})"
+not_found: No clock in record found
+remaining: "{countdown} remaining\n(clocked in at {time})"
+done: WORK OUT!!!
+quit: Quit
+notify: WORK OUT!!!

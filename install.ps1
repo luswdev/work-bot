@@ -17,12 +17,14 @@ if (-not (Test-Path -Path $StartMenuPath)) {
 }
 
 $TargetFilePath = "$InstallPath\work-bot.exe"
-$ShortcutPath = "$StartMenuPath\Work Bot.lnk"
+$ShortcutPath   = "$StartMenuPath\Work Bot.lnk"
 
-$Shell = New-Object -ComObject WScript.Shell
+$Shell    = New-Object -ComObject WScript.Shell
 $Shortcut = $Shell.CreateShortcut($ShortcutPath)
-$Shortcut.TargetPath = $TargetFilePath
-
+$Shortcut.TargetPath       = $TargetFilePath
+$Shortcut.WorkingDirectory = $InstallPath      # "Start in"
+$Shortcut.IconLocation     = "$TargetFilePath,0"   # optional: use the exe's icon
+$Shortcut.Description      = 'Work Bot'            # optional: hover text
 $Shortcut.Save()
 
 Write-Output "Shortcut created at: $ShortcutPath"
